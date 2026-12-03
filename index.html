@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VS WORLD</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b1a;--card:#17172e;--line:#2a2a4d;--tx:#f1f1ff;--mu:#9a9ac0;--p:#8b5cf6;--b:#3b82f6;--g:linear-gradient(135deg,#8b5cf6,#3b82f6);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{height:100%}
+body{min-height:100%;background:var(--bg);color:var(--tx);font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:fl 16s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:var(--p);top:-20vmax;left:-15vmax}
+.bg i:nth-child(2){background:var(--b);bottom:-25vmax;right:-15vmax;animation-delay:-8s}
+@keyframes fl{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+#app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px;max-width:1000px;margin:0 auto;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2.6rem,10vw,5rem);font-weight:900;letter-spacing:2px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.sub{color:var(--mu);text-align:center;line-height:1.7;margin:14px 0 30px;max-width:460px}
+button{font:inherit;cursor:pointer;border:0;color:var(--tx);transition:transform .15s,box-shadow .2s,opacity .2s}
+button:active{transform:scale(.94)}
+.btn{background:var(--g);padding:15px 38px;border-radius:999px;font-weight:800;font-size:1.1rem;box-shadow:0 8px 30px #8b5cf655}
+.btn:hover{box-shadow:0 10px 40px #8b5cf6aa;transform:translateY(-2px)}
+.pulse{animation:pu 2.2s infinite}
+@keyframes pu{50%{box-shadow:0 8px 50px #3b82f6aa}}
+.ghost{background:var(--card);border:1px solid var(--line);padding:11px 20px;border-radius:999px;font-size:.92rem}
+.ghost:hover{border-color:var(--p)}
+.ghost:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;width:100%;margin-top:22px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 10px;font-weight:700}
+.cat span{display:block;font-size:2.2rem;margin-bottom:8px}
+.cat:hover{transform:translateY(-4px) scale(1.03);border-color:var(--p)}
+.top{width:100%;text-align:center;margin-bottom:14px}
+.rd{font-weight:900;font-size:1.6rem;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.info{color:var(--mu);font-size:.9rem;margin-top:4px}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--g);transition:width .5s}
+.arena{display:flex;align-items:center;gap:12px;width:100%;max-width:max(300px,calc(2*(100vh - 330px) + 90px));margin:0 auto}
+@supports(height:100dvh){.arena{max-width:max(300px,calc(2*(100dvh - 330px) + 90px))}}
+.vs{font-weight:900;font-size:clamp(1.3rem,4vw,2rem);color:var(--p);text-shadow:0 0 20px var(--b);flex:none}
+.pick{flex:1;min-width:0;container-type:inline-size;border-radius:26px;border:3px solid var(--line);background:var(--card);padding:0;overflow:hidden;transition:transform .3s,opacity .4s,border-color .2s,box-shadow .3s;animation:in .5s ease}
+.pick:hover{transform:scale(1.05);border-color:var(--b)}
+.pick .im{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:48cqw;line-height:1}
+.pick .nm{padding:clamp(6px,1.6vh,14px) 6px;font-weight:800;font-size:clamp(.95rem,3.2vw,1.35rem);background:#0006;word-break:keep-all}
+.pick.win{transform:scale(1.1);border-color:var(--p);box-shadow:0 0 50px #8b5cf6bb;z-index:2}
+.pick.lose{opacity:.15;transform:scale(.85) rotate(-3deg)}
+.lock{pointer-events:none}
+.trophy{font-size:3rem;animation:bo 1.4s infinite}
+@keyframes bo{50%{transform:translateY(-10px) rotate(8deg)}}
+.champ{width:min(300px,80vw,calc(100vh - 520px));min-width:150px;container-type:inline-size;border-radius:30px;overflow:hidden;border:3px solid var(--p);box-shadow:0 0 70px #8b5cf6aa;margin:16px 0;background:var(--card);animation:pop .7s}
+@keyframes pop{from{transform:scale(.3) rotate(-10deg);opacity:0}}
+.champ .im{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:48cqw;line-height:1}
+.champ .nm{padding:14px;font-size:1.6rem;font-weight:900;background:#0006}
+.hist{width:100%;max-height:min(230px,20vh);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 14px;font-size:.9rem}
+.hist div{padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:8px}
+.hist div:last-child{border:0}
+.hist em{font-style:normal;color:var(--b);min-width:48px;font-weight:700}
+.hist s{color:var(--mu)}
+.conf{position:fixed;top:-20px;font-size:1.6rem;z-index:5;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(max-height:700px){#app{padding:10px 12px}.sub{margin:8px 0 16px}.row{margin-top:12px}.top{margin-bottom:8px}.trophy{font-size:2rem}.champ{margin:8px 0}}
+@media(max-width:520px){.arena{gap:6px}.pick{border-radius:18px}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i></div>
+<div id="app"></div>
+<script>
+/* ===== 데이터 ===== */
+const DATA = {
+  "음식": ["🍗 치킨","🍕 피자","🍔 햄버거","🍜 라면","🍣 초밥","🥩 삼겹살","🍝 파스타","🌮 타코","🍰 케이크","🍦 아이스크림","🍟 감자튀김","🥘 떡볶이","🍙 김밥","🥟 만두","🍲 김치찌개","🍩 도넛"],
+  "동물": ["🐶 강아지","🐱 고양이","🐰 토끼","🐹 햄스터","🦊 여우","🐼 판다","🐨 코알라","🦁 사자","🐧 펭귄","🦦 수달","🐘 코끼리","🦒 기린","🐬 돌고래","🦉 부엉이","🐻 곰","🐢 거북이"],
+  "연예인": ["🎤 아이유","📺 유재석","🎬 박보검","🎬 송혜교","🎤 이효리","📺 강호동","🎬 박서준","🎤 수지","🎬 공유","🎬 전지현","🎬 이병헌","🎬 마동석","🎬 송강호","🎬 김태리","🎬 차은우","🎬 박은빈"],
+  "게임": ["⚔️ 리그 오브 레전드","🔫 배틀그라운드","🛡️ 오버워치","⛏️ 마인크래프트","🍄 메이플스토리","🗡️ 로스트아크","🎯 발로란트","🧝 젤다의 전설","⚡ 포켓몬스터","🍄 슈퍼 마리오","🚀 스타크래프트","💥 서든어택","🥊 던전앤파이터","⚽ 피파 온라인","🌸 원신","👨‍🚀 어몽 어스"],
+  "애니메이션": ["🦸 히어로물","🧙‍♂️ 마법 소녀","🏴‍☠️ 해적 모험","🥷 닌자","🤖 로봇","⏳ 시간여행","🏫 학원물","⚽ 스포츠물","🍳 요리 만화","👽 SF 우주","🧟 좀비물","🔮 이세계","🐾 동물 친구들","🎵 음악 애니","🕵️ 추리물","🌸 로맨스"]
+};
+const ICONS = {"음식":"🍔","동물":"🐾","연예인":"⭐","게임":"🎮","애니메이션":"🌸"};
+const KEY = "vsworld-save-v1";
+const $app = document.getElementById("app");
+
+/* ===== 상태 ===== */
+let S = { screen: "home", cat: "", pool: [], idx: 0, next: [], hist: [], snaps: [] };
+let locked = false;
+
+/* ===== 저장/불러오기 ===== */
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY) || "null");
+    if(d && d.screen && DATA[d.cat] !== undefined || (d && d.screen === "home")) S = Object.assign(S, d);
+  }catch(e){}
+}
+
+/* ===== 유틸 ===== */
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function parse(s){ const i = s.indexOf(" "); return { e: s.slice(0,i), n: s.slice(i+1) }; }
+function hue(s){ let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))%360; return h; }
+function tile(s){ const o = parse(s), h = hue(o.n); return { ...o, bg: `linear-gradient(135deg,hsl(${h} 55% 28%),hsl(${(h+60)%360} 60% 18%))` }; }
+function roundName(n){ return n===2 ? "결승" : n+"강"; }
+function esc(t){ return String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function go(screen){ S.screen = screen; save(); render(); }
+
+/* ===== 화면 렌더링 ===== */
+function render(){
+  locked = false;
+  $app.style.animation = "none"; void $app.offsetWidth; $app.style.animation = "";
+  if(S.screen === "home") return renderHome();
+  if(S.screen === "cat") return renderCats();
+  if(S.screen === "game") return renderGame();
+  if(S.screen === "result") return renderResult();
+  renderHome();
+}
+function renderHome(){
+  const resume = S.pool.length ? `<button class="ghost" id="resume">이어하기 · ${esc(S.cat)}</button>` : "";
+  $app.innerHTML = `<div class="trophy">🏆</div><h1>VS WORLD</h1>
+  <p class="sub">두 가지 중 하나만 고르세요!<br>16강부터 결승까지, 당신의 선택이 최고의 우승자를 가립니다.</p>
+  <button class="btn pulse" id="start">게임 시작</button><div class="row">${resume}</div>`;
+  document.getElementById("start").onclick = () => go("cat");
+  const r = document.getElementById("resume"); if(r) r.onclick = () => go(S.hist.length && !S.pool.length ? "result" : "game");
+}
+function renderCats(){
+  $app.innerHTML = `<h1 style="font-size:clamp(1.8rem,7vw,2.8rem)">카테고리 선택</h1>
+  <div class="cats">${Object.keys(DATA).map(k=>`<button class="cat" data-c="${esc(k)}"><span>${ICONS[k]}</span>${esc(k)}</button>`).join("")}</div>
+  <div class="row"><button class="ghost" id="home">← 메인으로</button></div>`;
+  $app.querySelectorAll(".cat").forEach(b => b.onclick = () => startGame(b.dataset.c));
+  document.getElementById("home").onclick = () => go("home");
+}
+function renderGame(){
+  if(!S.pool.length) return go("cat");
+  const a = tile(S.pool[S.idx*2]), b = tile(S.pool[S.idx*2+1]);
+  const total = 15, done = S.hist.length, left = total - done;
+  const card = (t,i)=>`<button class="pick" data-i="${i}"><div class="im" style="background:${t.bg}">${t.e}</div><div class="nm">${esc(t.n)}</div></button>`;
+  $app.innerHTML = `<div class="top"><div class="rd">${roundName(S.pool.length)} <span style="font-size:1rem;color:var(--mu)">${S.idx+1} / ${S.pool.length/2}</span></div>
+  <div class="info">${esc(S.cat)} · 남은 대결 ${left}회</div><div class="bar"><b style="width:${done/total*100}%"></b></div></div>
+  <div class="arena">${card(a,0)}<div class="vs">VS</div>${card(b,1)}</div>
+  <div class="row"><button class="ghost" id="undo" ${S.snaps.length?"":"disabled"}>↩ 이전으로</button><button class="ghost" id="again">🔄 처음부터</button><button class="ghost" id="home">🏠 메인</button></div>`;
+  $app.querySelectorAll(".pick").forEach(p => p.onclick = () => choose(+p.dataset.i, $app));
+  document.getElementById("undo").onclick = undo;
+  document.getElementById("again").onclick = () => startGame(S.cat);
+  document.getElementById("home").onclick = () => go("home");
+}
+function renderResult(){
+  const w = tile(S.champ || S.pool[0] || "🏆 우승");
+  $app.innerHTML = `<div class="trophy">🏆</div><div class="info">${esc(S.cat)} 최종 우승</div>
+  <div class="champ"><div class="im" style="background:${w.bg}">${w.e}</div><div class="nm">${esc(w.n)}</div></div>
+  <div class="info" style="margin-bottom:8px">나의 선택 기록</div>
+  <div class="hist">${S.hist.map(h=>`<div><em>${h.r}</em><span>${esc(parse(h.w).e)} <b>${esc(parse(h.w).n)}</b> <s>vs ${esc(parse(h.l).n)}</s></span></div>`).join("")}</div>
+  <div class="row"><button class="btn" id="again">다시 하기</button><button class="ghost" id="undo">↩ 결승 다시</button><button class="ghost" id="home">메인 화면</button></div>`;
+  document.getElementById("again").onclick = () => startGame(S.cat);
+  document.getElementById("undo").onclick = undo;
+  document.getElementById("home").onclick = () => { S.pool=[]; S.snaps=[]; S.hist=[]; S.champ=null; go("home"); };
+  confetti();
+}
+
+/* ===== 게임 로직 ===== */
+function startGame(cat){
+  S = { screen: "game", cat, pool: shuffle(DATA[cat]), idx: 0, next: [], hist: [], snaps: [], champ: null };
+  save(); render();
+}
+function choose(side, root){
+  if(locked) return; locked = true;
+  const picks = root.querySelectorAll(".pick");
+  picks[side].classList.add("win"); picks[1-side].classList.add("lose");
+  root.querySelector(".arena").classList.add("lock");
+  setTimeout(() => advance(side), 650);
+}
+function advance(side){
+  S.snaps.push(JSON.stringify({ pool:S.pool, idx:S.idx, next:S.next, hist:S.hist, champ:S.champ }));
+  const w = S.pool[S.idx*2+side], l = S.pool[S.idx*2+1-side];
+  S.hist = S.hist.concat([{ r: roundName(S.pool.length), w, l }]);
+  S.next = S.next.concat([w]);
+  if((S.idx+1)*2 >= S.pool.length){
+    if(S.next.length === 1){ S.champ = w; S.screen = "result"; }
+    else { S.pool = S.next; S.next = []; S.idx = 0; }
+  } else S.idx++;
+  save(); render();
+}
+function undo(){
+  if(!S.snaps.length) return;
+  const p = JSON.parse(S.snaps.pop());
+  S.pool = p.pool; S.idx = p.idx; S.next = p.next; S.hist = p.hist; S.champ = p.champ; S.screen = "game";
+  save(); render();
+}
+
+/* ===== 효과 ===== */
+function confetti(){
+  const em = ["🎉","✨","💜","💙","⭐"];
+  for(let i=0;i<30;i++){
+    const c = document.createElement("div"); c.className = "conf"; c.textContent = em[i%em.length];
+    c.style.left = Math.random()*100+"vw"; c.style.animationDelay = Math.random()*1.5+"s";
+    document.body.appendChild(c); setTimeout(()=>c.remove(), 5000);
+  }
+}
+
+/* ===== 시작 ===== */
+load(); render();
+</script>
+</body>
+</html>
